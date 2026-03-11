@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — РобоКаталог{% endblock %}
+
+{% block breadcrumbs %}
+{% include "includes/breadcrumbs.html" %}
+{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ article.title }}</h1>
+    <div class="d-flex gap-3 text-muted mb-4">
+        <span><i class="bi bi-folder"></i> {{ article.category.name }}</span>
+        <span><i class="bi bi-calendar"></i> {{ article.created_at|date:"d.m.Y" }}</span>
+        <span><i class="bi bi-eye"></i> {{ article.views_count }} просмотров</span>
+    </div>
+
+    {% if article.image %}
+    <img src="{{ article.image.url }}" alt="{{ article.title }}" class="img-fluid rounded mb-4" style="max-height: 400px; object-fit: cover; width: 100%;">
+    {% endif %}
+
+    <div class="lead mb-4">{{ article.summary }}</div>
+
+    <hr>
+
+    <div>{{ article.content|linebreaks }}</div>
+</article>
+
+<div class="mt-4">
+    <a href="{% url 'articles:article_list' %}" class="btn btn-outline-secondary">&larr; Назад к каталогу</a>
+</div>
+{% endblock %}
